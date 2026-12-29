@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f1115" />
+    <title>AgnesCode · 重建版演示</title>
+    <meta name="description" content="AgnesCode 代码助手前端演示（重建版，未连接后端）" />
+    <link rel="stylesheet" href="styles.css?v=1" />
+  </head>
+  <body>
+    <div class="rebuild-bar" role="status">
+      <strong>重建版 · 非原始应用</strong>
+      <span>原始源码已不在本机，本页按需求重新实现于 2026-12-29。未连接后端，回复为前端内置示例，不代表模型输出。</span>
+    </div>
+
+    <div class="app">
+      <aside class="side" aria-label="会话列表">
+        <div class="side-head">
+          <span class="logo" aria-hidden="true">A</span>
+          <div>
+            <strong>AgnesCode</strong>
+            <small>代码助手 · 演示</small>
+          </div>
+        </div>
+        <button class="new-chat" id="new-chat" type="button">＋ 新会话</button>
+        <nav class="sessions" id="sessions" aria-label="历史会话"></nav>
+        <p class="side-note">会话只存在当前页面内存中，刷新即清空。</p>
+      </aside>
+
+      <main class="chat" aria-label="对话区">
+        <header class="chat-head">
+          <div>
+            <h1 id="chat-title">新会话</h1>
+            <p class="muted" id="chat-sub">未连接后端 · 回复为本地示例</p>
+          </div>
+          <span class="pill" id="mode-pill">演示模式</span>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <form class="composer" id="composer">
+          <label class="sr-only" for="input">输入问题</label>
+          <textarea id="input" rows="3" placeholder="试试：写一个防抖函数 / 解释这段报错 / 给这个函数补测试"></textarea>
+          <div class="composer-foot">
+            <span class="hint" id="hint">Enter 发送，Shift+Enter 换行</span>
+            <button class="send" type="submit" id="send">发送</button>
+          </div>
+        </form>
+      </main>
+
+      <aside class="panel" aria-label="参数设置">
+        <h2>参数</h2>
+        <label>模型
+          <select id="model">
+            <option value="demo-fast">demo-fast（示例）</option>
+            <option value="demo-balanced" selected>demo-balanced（示例）</option>
+            <option value="demo-deep">demo-deep（示例）</option>
+          </select>
+        </label>
+        <label>温度 <output id="temp-out">0.3</output>
+          <input id="temperature" type="range" min="0" max="1" step="0.1" value="0.3" />
+        </label>
+        <label class="check"><input id="show-reasoning" type="checkbox" /> 显示"思路摘要"</label>
+        <div class="panel-note">
+          <h3>能力边界</h3>
+          <ul>
+            <li>不调用任何模型接口，无密钥</li>
+            <li>回复由前端按关键词匹配的示例文本</li>
+            <li>不会执行代码，也不会访问你的文件</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <script src="app.js?v=1"></script>
+  </body>
+</html>
